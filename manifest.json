@@ -1,0 +1,8 @@
+{
+  "name": "HISSUMA STOCK V8",
+  "short_name": "Hissuma V8",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#ffffff"
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HISSUMA STOCK V9 ESPACIO AMPLIADO</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles-v85.css?v=90" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">☀</div>
+        <div>
+          <h1>HISSUMA STOCK</h1>
+          <p>Gestión técnica de laboratorio</p>
+        </div>
+      </div>
+      <button id="quickExportBtn" class="icon-btn">⇩</button>
+    </header>
+
+    <main>
+      <section id="viewHome" class="view active">
+        <div class="section-head">
+          <h2>Inicio</h2>
+          <span class="version">V9 ESPACIO AMPLIADO</span>
+        </div>
+
+        <div class="stats-grid">
+          <button class="stat-card" data-go="stock">
+            <span>▣</span>
+            <strong id="totalCount">0</strong>
+            <small>Total laboratorio</small>
+          </button>
+          <button class="stat-card" data-go="stock" data-filter="Pendiente de revisión">
+            <span>□</span>
+            <strong id="pendingCount">0</strong>
+            <small>Pendientes</small>
+          </button>
+          <button class="stat-card" data-go="claims">
+            <span>♙</span>
+            <strong id="claimCount">0</strong>
+            <small>Reclamos</small>
+          </button>
+          <button class="stat-card" data-go="stock" data-filter="Reparado">
+            <span>✓</span>
+            <strong id="readyCount">0</strong>
+            <small>Listos</small>
+          </button>
+        </div>
+
+        <section class="card">
+          <h3>Acciones rápidas</h3>
+          <div class="quick-grid">
+            <button id="addNcBtn" class="quick-action"><span>＋</span>No conforme</button>
+            <button id="addClaimBtn" class="quick-action"><span>♙</span>Reclamo</button>
+            <button id="addMlReturnBtn" class="quick-action"><span>ML</span>Devolución ML</button>
+            <button id="homeQrBtn" class="quick-action" data-go="qr" type="button"><span>▦</span>Leer QR</button>
+            <button class="quick-action" data-go="reports"><span>▤</span>Reportes</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-head compact">
+            <h3>Recientes / urgentes</h3>
+            <button class="link-btn" data-go="stock">Ver todo</button>
+          </div>
+          <div id="recentList" class="item-list"></div>
+        </section>
+      </section>
+
+      <section id="viewStock" class="view">
+        <div class="section-head">
+          <h2>Stock laboratorio</h2>
+          <button id="newStockBtn" class="red-btn">Nuevo</button>
+        </div>
+
+        <section class="filters-card">
+          <input id="searchInput" placeholder="Buscar ID, producto, serie, cliente o ubicación" />
+          <div class="two-col">
+            <select id="filterGroup"></select>
+            <select id="filterStatus"></select>
+          </div>
+          <div class="chips">
+            <button class="chip active" data-chip="Todos">Todos</button>
+            <button class="chip" data-chip="Urgente">Urgentes</button>
+            <button class="chip" data-chip="Pendiente de revisión">Pendientes</button>
+            <button class="chip" data-chip="En reparación">En reparación</button>
+            <button class="chip" data-chip="Reparado">Reparados</button>
+          </div>
+        </section>
+
+        <div id="stockList" class="item-list"></div>
+      </section>
+
+      <section id="viewNoConformes" class="view">
+        <div class="section-head">
+          <h2>No conformes</h2>
+          <button id="newNcBtn" class="red-btn">Nuevo</button>
+        </div>
+        <div id="ncList" class="item-list"></div>
+      </section>
+
+      <section id="viewClaims" class="view">
+        <div class="section-head">
+          <h2>Reclamos</h2>
+          <button id="newClaimBtn" class="red-btn">Nuevo</button>
+        </div>
+        <div id="claimList" class="item-list"></div>
+      </section>
+
+      <section id="viewQR" class="view"><div class="qr-debug-note">QR V8.2 FIX activo</div>
+        <div class="section-head">
+          <h2>Lector QR</h2>
+          <button id="stopQrBtn" class="ghost-btn">Detener</button>
+        </div>
+
+        <section class="card">
+          <h3>Escanear con cámara</h3>
+          <p class="muted">El lector requiere HTTPS. En Netlify debería funcionar desde Safari/Chrome con permiso de cámara.</p>
+          <div id="qr-reader"></div>
+          <button id="startQrBtn" class="primary-btn">Iniciar cámara QR</button>
+        </section>
+
+        <section class="card">
+          <h3>Búsqueda manual</h3>
+          <input id="manualQrInput" placeholder="HIS-NC-00001 o HISSUMA-STOCK:HIS-NC-00001" />
+          <button id="manualQrBtn" class="secondary-btn">Abrir ficha</button>
+        </section>
+      </section>
+
+      <section id="viewReports" class="view">
+        <div class="section-head">
+          <h2>Reportes</h2>
+        </div>
+
+        <section class="card">
+          <h3>Exportar para Excel</h3>
+          <p class="muted">CSV compatible con Excel, Numbers y Google Sheets.</p>
+          <button id="exportCsvBtn" class="primary-btn">Exportar CSV</button>
+        </section>
+
+        <section class="card backup-card">
+          <h3>Backup completo</h3>
+          <p class="muted">Guarda productos, fotos, IDs QR, timeline, reclamos y repuestos.</p>
+          <button id="exportJsonBtn" class="primary-btn">Exportar backup JSON</button>
+          <label for="importJsonInput" class="import-btn">Importar backup JSON</label>
+          <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+        </section>
+
+        <section class="card">
+          <h3>Resumen</h3>
+          <div id="summaryList" class="summary-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-view="home"><span>⌂</span>Inicio</button>
+      <button class="nav-btn" data-view="stock"><span>▣</span>Stock</button>
+      <button class="nav-btn" data-view="noConformes"><span>□</span>No conf.</button>
+      <button class="nav-btn" data-view="claims"><span>♙</span>Reclamos</button>
+      <button id="navQrBtn" class="nav-btn" data-view="qr" type="button"><span>▦</span>QR</button>
+      <button class="nav-btn" data-view="reports"><span>▤</span>Reportes</button>
+    </nav>
+  </div>
+
+  <dialog id="formDialog">
+    <form id="productForm" class="modal">
+      <div class="modal-head">
+        <h2 id="formTitle">Nuevo ingreso</h2>
+        <button id="closeFormBtn" type="button" class="close-btn">×</button>
+      </div>
+
+      <input id="editingId" type="hidden" />
+
+      <div class="segmented">
+        <button id="typeNcBtn" type="button" class="active">No conforme</button>
+        <button id="typeClaimBtn" type="button">Reclamo</button>
+      </div>
+
+      <label>Nombre del producto *</label>
+      <input id="nameInput" required placeholder="Ej: Inversor Must 2.2kW" />
+
+      <div class="two-col">
+        <div><label>Código/SKU</label><input id="codeInput" /></div>
+        <div><label>N° serie</label><input id="serialInput" /></div>
+      </div>
+
+      <div class="two-col">
+        <div><label>Marca</label><input id="brandInput" /></div>
+        <div><label>Modelo</label><input id="modelInput" /></div>
+      </div>
+
+      <div class="two-col">
+        <div><label>Grupo</label><select id="groupInput"></select></div>
+        <div><label>Estado</label><select id="statusInput"></select></div>
+      </div>
+
+      <div class="two-col">
+        <div><label>Sector</label><select id="sectorInput"></select></div>
+        <div><label>Prioridad</label><select id="priorityInput"></select></div>
+      </div>
+
+      <label>Propiedad del producto</label>
+      <select id="ownershipInput">
+        <option value="Producto interno HISSUMA">Producto interno HISSUMA</option>
+        <option value="Producto de cliente">Producto de cliente</option>
+      </select>
+
+      <label>Ubicación física</label>
+      <input id="locationInput" placeholder="Rack A / Estante 2 / Caja 5" />
+
+      <label>Fotos</label>
+      <input id="photosInput" type="file" accept="image/*" multiple />
+      <div id="photoPreview" class="photo-preview"></div>
+
+      <label>Observaciones</label>
+      <textarea id="notesInput" rows="3"></textarea>
+
+      <label>Timeline técnico</label>
+      <textarea id="timelineInput" rows="3" placeholder="Un evento por línea"></textarea>
+
+      <label>Repuestos usados</label>
+      <textarea id="partsInput" rows="2" placeholder="Un repuesto por línea"></textarea>
+
+      <div id="claimFields" class="hidden">
+        <hr />
+        <h3>Datos del reclamo</h3>
+        <label>Cliente</label><input id="clientInput" />
+        <label>Contacto</label><input id="contactInput" />
+        <label>Motivo</label><textarea id="reasonInput" rows="2"></textarea>
+        <label>Diagnóstico</label><textarea id="diagnosisInput" rows="2"></textarea>
+        <label>Reparación</label><textarea id="repairInput" rows="2"></textarea>
+        <label>Resultado</label><textarea id="resultInput" rows="2"></textarea>
+        <label>Informe PDF</label><input id="pdfInput" type="file" accept="application/pdf" />
+        <small id="pdfName">Sin PDF adjunto</small>
+      </div>
+
+      <button class="primary-btn" type="submit">Guardar</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Ficha técnica</h2>
+        <button id="closeDetailBtn" type="button" class="close-btn">×</button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <script src="app-v9.js?v=90"></script>
+</body>
+</html>
